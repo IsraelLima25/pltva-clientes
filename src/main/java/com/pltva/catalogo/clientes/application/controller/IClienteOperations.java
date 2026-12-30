@@ -1,13 +1,8 @@
 package com.pltva.catalogo.clientes.application.controller;
 
-import com.pltva.catalogo.clientes.application.dto.BuscarClienteResponse;
-import com.pltva.catalogo.clientes.application.dto.CadastrarClienteRequest;
-import com.pltva.catalogo.clientes.application.dto.CadastrarClienteResponse;
+import com.pltva.catalogo.clientes.application.dto.*;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 public sealed interface IClienteOperations permits ClienteController {
 
@@ -16,4 +11,8 @@ public sealed interface IClienteOperations permits ClienteController {
 
     @GetMapping("/{documento}")
     BuscarClienteResponse buscarClientePorDocumento(@PathVariable(name = "documento") String documento);
+
+    @PutMapping("/{documento}")
+    AtualizarClienteResponse atualizarCliente(@PathVariable(name = "documento") String documento,
+                                              @Valid @RequestBody AtualizarClienteRequest request);
 }

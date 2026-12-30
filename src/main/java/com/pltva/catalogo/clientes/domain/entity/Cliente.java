@@ -55,6 +55,7 @@ public class Cliente {
         this.nome = nome;
         this.documento = documento;
         this.telefone = telefone;
+        this.dataAtualizacao = Instant.now();
     }
 
     private void validarNome(String nome) {

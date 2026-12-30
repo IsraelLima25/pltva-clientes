@@ -1,5 +1,6 @@
-package com.pltva.catalogo.clientes.utils.validators;
+package com.pltva.catalogo.clientes.utils;
 
+import com.pltva.catalogo.clientes.utils.validators.DocumentoUtil;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
