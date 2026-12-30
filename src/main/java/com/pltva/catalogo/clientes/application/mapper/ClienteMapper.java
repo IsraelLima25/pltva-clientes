@@ -1,5 +1,6 @@
 package com.pltva.catalogo.clientes.application.mapper;
 
+import com.pltva.catalogo.clientes.application.dto.BuscarClienteResponse;
 import com.pltva.catalogo.clientes.application.dto.CadastrarClienteResponse;
 import com.pltva.catalogo.clientes.domain.entity.Cliente;
 import com.pltva.catalogo.clientes.domain.entity.vo.Documento;
@@ -39,5 +40,13 @@ public class ClienteMapper {
                 cliente.getStatus(),
                 cliente.getDataCriacao(),
                 cliente.getDataAtualizacao());
+    }
+
+    public BuscarClienteResponse toBuscarClienteResponse(Cliente cliente) {
+        return new BuscarClienteResponse(
+                cliente.getNome(),
+                cliente.getDocumento().getNumero(),
+                cliente.getTelefone().getNumero(),
+                cliente.getStatus());
     }
 }

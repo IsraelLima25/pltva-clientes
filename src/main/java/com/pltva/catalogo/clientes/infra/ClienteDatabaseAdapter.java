@@ -8,6 +8,8 @@ import com.pltva.catalogo.clientes.infra.database.documents.IClienteRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 @Component
 @AllArgsConstructor
 public class ClienteDatabaseAdapter implements IClienteDatabaseAdapter {
@@ -24,5 +26,11 @@ public class ClienteDatabaseAdapter implements IClienteDatabaseAdapter {
     @Override
     public boolean existsByDocumento(String documento) {
         return repository.existsByDocumento(documento);
+    }
+
+    @Override
+    public Optional<Cliente> findByDocumento(String documento) {
+        return repository.findByDocumento(documento)
+                .map(mapper::toClienteDomain);
     }
 }
