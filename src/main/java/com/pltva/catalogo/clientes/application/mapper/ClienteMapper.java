@@ -1,0 +1,43 @@
+package com.pltva.catalogo.clientes.application.mapper;
+
+import com.pltva.catalogo.clientes.application.dto.CadastrarClienteResponse;
+import com.pltva.catalogo.clientes.domain.entity.Cliente;
+import com.pltva.catalogo.clientes.domain.entity.vo.Documento;
+import com.pltva.catalogo.clientes.domain.entity.vo.Telefone;
+import com.pltva.catalogo.clientes.infra.database.documents.ClienteDocument;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ClienteMapper {
+
+    public ClienteDocument toClienteDocument(Cliente cliente) {
+        return new ClienteDocument(
+                cliente.getNome(),
+                cliente.getDocumento().getNumero(),
+                cliente.getStatus(),
+                cliente.getTelefone().getNumero(),
+                cliente.getDataCriacao(),
+                cliente.getDataAtualizacao());
+    }
+
+    public Cliente toClienteDomain(ClienteDocument documento) {
+        return Cliente.clienteExistente(
+                documento.getId(),
+                documento.getNome(),
+                new Documento(documento.getDocumento()),
+                new Telefone(documento.getTelefone()),
+                documento.getStatusCliente(),
+                documento.getDataCriacao(),
+                documento.getDataAtualizacao());
+    }
+
+    public CadastrarClienteResponse toClienteResponse(Cliente cliente) {
+        return new CadastrarClienteResponse(
+                cliente.getNome(),
+                cliente.getDocumento().getNumero(),
+                cliente.getTelefone().getNumero(),
+                cliente.getStatus(),
+                cliente.getDataCriacao(),
+                cliente.getDataAtualizacao());
+    }
+}
