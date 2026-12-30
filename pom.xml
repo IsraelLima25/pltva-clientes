@@ -166,6 +166,8 @@
                         <exclude>**/mapper/**</exclude>
                         <exclude>**/config/**</exclude>
                         <exclude>**/entity/**</exclude>
+                        <exclude>**/database/documents/**</exclude>
+                        <exclude>com/pltva/catalogo/clientes/CatalogoClientesApplication.class</exclude>
                     </excludes>
                 </configuration>
             </plugin>

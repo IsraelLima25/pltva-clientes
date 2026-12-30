@@ -24,8 +24,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build sem testes
+      - name: Build
         run: mvn -B package -DskipTests
 
-      - name: Testes unitários e cobertura (mín. 80%)
+      - name: Unit Tests and coverage (mín. 80%)
         run: mvn -B test

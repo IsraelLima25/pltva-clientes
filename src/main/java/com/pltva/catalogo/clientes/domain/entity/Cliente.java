@@ -31,7 +31,7 @@ public class Cliente {
         this.status = status;
         this.dataCriacao = dataCriacao;
         this.dataAtualizacao = dataAtualizacao;
-        validarNome();
+        validarNome(nome);
     }
 
     public static Cliente novoCliente(String nome, Documento documento, Telefone telefone) {
@@ -51,13 +51,13 @@ public class Cliente {
     }
 
     public void atualizar(String nome, Documento documento, Telefone telefone) {
-        validarNome();
+        validarNome(nome);
         this.nome = nome;
         this.documento = documento;
         this.telefone = telefone;
     }
 
-    private void validarNome() {
+    private void validarNome(String nome) {
         if (nome == null || nome.isBlank()) {
             throw new DomainException("Nome do cliente não pode ser vazio");
         }
