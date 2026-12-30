@@ -5,7 +5,7 @@ import jakarta.validation.ConstraintValidatorContext;
 import org.hibernate.validator.internal.constraintvalidators.hv.br.CNPJValidator;
 import org.hibernate.validator.internal.constraintvalidators.hv.br.CPFValidator;
 
-public class CpfCnpjValidator implements ConstraintValidator<CpfCnpj, String> {
+public class DocumentoValidator implements ConstraintValidator<Documento, String> {
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {

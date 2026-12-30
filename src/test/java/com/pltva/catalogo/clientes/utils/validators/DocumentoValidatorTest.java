@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ExtendWith(MockitoExtension.class)
-class CpfCnpjValidatorTest {
+class DocumentoValidatorTest {
 
     private static final String CPF_VALIDO = "12345678909";
     private static final String CPF_FORMATADO = "123.456.789-09";
@@ -23,11 +23,11 @@ class CpfCnpjValidatorTest {
     @Mock
     private ConstraintValidatorContext context;
 
-    private CpfCnpjValidator validator;
+    private DocumentoValidator validator;
 
     @BeforeEach
     void setUp() {
-        validator = new CpfCnpjValidator();
+        validator = new DocumentoValidator();
     }
 
     @Test
