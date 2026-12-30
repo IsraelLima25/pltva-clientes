@@ -1,5 +1,6 @@
 package com.pltva.catalogo.clientes.application.exception;
 
+import com.pltva.catalogo.clientes.domain.exception.DomainException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -46,18 +47,18 @@ public class RestExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(erroResponse);
     }
 
-    //    @ExceptionHandler(RecursoNaoEncontradoException.class)
-    //    public ResponseEntity<ErroResponse> handleResourceNotFound(
-    //            RecursoNaoEncontradoException exception, HttpServletRequest request) {
-    //        var erroResponse =
-    //                new ErroResponse(
-    //                        Instant.now(),
-    //                        HttpStatus.NOT_FOUND.value(),
-    //                        HttpStatus.NOT_FOUND.getReasonPhrase(),
-    //                        exception.getMessage(),
-    //                        request.getRequestURI());
-    //        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erroResponse);
-    //    }
+    @ExceptionHandler(RecursoNaoEncontradoException.class)
+    public ResponseEntity<ErroResponse> handleResourceNotFound(
+            RecursoNaoEncontradoException exception, HttpServletRequest request) {
+        var erroResponse =
+                new ErroResponse(
+                        Instant.now(),
+                        HttpStatus.NOT_FOUND.value(),
+                        HttpStatus.NOT_FOUND.getReasonPhrase(),
+                        exception.getMessage(),
+                        request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erroResponse);
+        }
 
     //    @ExceptionHandler(ConflitoException.class)
     //    public ResponseEntity<ErroResponse> handleResourceConflict(
@@ -72,18 +73,31 @@ public class RestExceptionHandler {
     //        return ResponseEntity.status(HttpStatus.CONFLICT).body(erroResponse);
     //    }
 
-    //    @ExceptionHandler(DomainException.class)
-    //    public ResponseEntity<ErroResponse> handleDomainException(
-    //            DomainException ex, HttpServletRequest request) {
-    //        ErroResponse errorResponse =
-    //                new ErroResponse(
-    //                        Instant.now(),
-    //                        HttpStatus.BAD_REQUEST.value(),
-    //                        HttpStatus.BAD_REQUEST.getReasonPhrase(),
-    //                        ex.getMessage(),
-    //                        request.getRequestURI());
-    //        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
-    //    }
+    @ExceptionHandler(DomainException.class)
+    public ResponseEntity<ErroResponse> handleDomainException(
+            DomainException ex, HttpServletRequest request) {
+        ErroResponse errorResponse =
+                new ErroResponse(
+                        Instant.now(),
+                        HttpStatus.BAD_REQUEST.value(),
+                        HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                        ex.getMessage(),
+                        request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+    @ExceptionHandler(DocumentException.class)
+    public ResponseEntity<ErroResponse> handleDocumentException(
+            DocumentException ex, HttpServletRequest request) {
+        ErroResponse errorResponse =
+                new ErroResponse(
+                        Instant.now(),
+                        HttpStatus.BAD_REQUEST.value(),
+                        HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                        ex.getMessage(),
+                        request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
 
     private List<FieldError> extrairErros(
             List<org.springframework.validation.FieldError> fieldErrors) {

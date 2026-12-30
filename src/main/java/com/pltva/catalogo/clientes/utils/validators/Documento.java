@@ -7,10 +7,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@Constraint(validatedBy = {CpfCnpjValidator.class})
+@Constraint(validatedBy = {DocumentoValidator.class})
 @Target({ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface CpfCnpj {
+public @interface Documento {
 
     String message() default "{com.pltva.catalogo-clientes.documento-invalido}";
 
