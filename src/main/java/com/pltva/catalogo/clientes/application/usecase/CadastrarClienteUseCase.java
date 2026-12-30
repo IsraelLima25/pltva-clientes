@@ -23,7 +23,6 @@ public class CadastrarClienteUseCase implements ICadastrarClienteUseCase {
     public CadastrarClienteResponse execute(CadastrarClienteRequest request) {
 
         validarClienteDuplicadoAoCriar(request.documento());
-
         var novoCliente =
                 Cliente.novoCliente(
                         request.nome(),

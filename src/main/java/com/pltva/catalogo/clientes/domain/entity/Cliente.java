@@ -4,7 +4,6 @@ import com.pltva.catalogo.clientes.domain.entity.vo.Documento;
 import com.pltva.catalogo.clientes.domain.entity.vo.Telefone;
 import com.pltva.catalogo.clientes.domain.enums.StatusCliente;
 import com.pltva.catalogo.clientes.domain.exception.DomainException;
-
 import java.time.Instant;
 
 public class Cliente {
@@ -18,23 +17,37 @@ public class Cliente {
     private Instant dataAtualizacao;
 
     private Cliente(
-            String id, String nome, Documento documento, Telefone telefone, StatusCliente status,
-            Instant dataCriacao, Instant dataAtualizacao) {
+            String id,
+            String nome,
+            Documento documento,
+            Telefone telefone,
+            StatusCliente status,
+            Instant dataCriacao,
+            Instant dataAtualizacao) {
         this.id = id;
         this.nome = nome;
         this.documento = documento;
         this.telefone = telefone;
         this.status = status;
+        this.dataCriacao = dataCriacao;
+        this.dataAtualizacao = dataAtualizacao;
         validarNome();
     }
 
     public static Cliente novoCliente(String nome, Documento documento, Telefone telefone) {
-        return new Cliente(null, nome, documento, telefone, StatusCliente.ATIVO, Instant.now(), Instant.now());
+        return new Cliente(
+                null, nome, documento, telefone, StatusCliente.ATIVO, Instant.now(), Instant.now());
     }
 
     public static Cliente clienteExistente(
-            String id, String nome, Documento documento, Telefone telefone, StatusCliente status, Instant dataCriacao) {
-        return new Cliente(id, nome, documento, telefone, status, dataCriacao, Instant.now());
+            String id,
+            String nome,
+            Documento documento,
+            Telefone telefone,
+            StatusCliente status,
+            Instant dataCriacao,
+            Instant dataAtualizacao) {
+        return new Cliente(id, nome, documento, telefone, status, dataCriacao, dataAtualizacao);
     }
 
     public void atualizar(String nome, Documento documento, Telefone telefone) {

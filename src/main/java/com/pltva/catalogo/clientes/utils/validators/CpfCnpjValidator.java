@@ -1,4 +1,4 @@
-package com.pltva.catalogo.clientes.utils;
+package com.pltva.catalogo.clientes.utils.validators;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

@@ -1,4 +1,4 @@
-package com.pltva.catalogo.clientes.utils;
+package com.pltva.catalogo.clientes.utils.validators;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface CpfCnpj {
 
-    String message() default "{com.challenge.oficina.documento-invalido}";
+    String message() default "{com.pltva.catalogo-clientes.documento-invalido}";
 
     Class<?>[] groups() default {};
 

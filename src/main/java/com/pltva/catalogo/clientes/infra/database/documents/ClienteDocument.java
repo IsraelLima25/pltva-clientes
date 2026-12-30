@@ -1,24 +1,20 @@
 package com.pltva.catalogo.clientes.infra.database.documents;
 
 import com.pltva.catalogo.clientes.domain.enums.StatusCliente;
+import java.time.Instant;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.Instant;
-
-@Document
+@Document(collection = "Clientes")
 @Getter
-@Setter
 @NoArgsConstructor
 public class ClienteDocument {
 
-    @Id
-    private String id;
+    @Id private String id;
 
     @Field("nome")
     private String nome;
@@ -39,11 +35,13 @@ public class ClienteDocument {
     @Field("data_atualizacao")
     private Instant dataAtualizacao;
 
-    public ClienteDocument(String nome, String documento, String telefone) {
+    public ClienteDocument(String nome, String documento, StatusCliente statusCliente, String telefone,
+                           Instant dataCriacao, Instant dataAtualizacao) {
         this.nome = nome;
         this.documento = documento;
+        this.statusCliente = statusCliente;
         this.telefone = telefone;
-        this.dataCriacao = Instant.now();
-        this.dataAtualizacao = Instant.now();
+        this.dataCriacao = dataCriacao;
+        this.dataAtualizacao = dataAtualizacao;
     }
 }

@@ -1,4 +1,4 @@
-package com.pltva.catalogo.clientes.utils;
+package com.pltva.catalogo.clientes.utils.validators;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -10,7 +10,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Telefone {
 
-    String message() default "{com.challenge.oficina.telefone-invalido}";
+    String message() default "{com.pltva.catalogo-clientes.telefone-invalido}";
 
     Class<?>[] groups() default {};
 

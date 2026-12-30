@@ -36,14 +36,14 @@ public class RestExceptionHandler {
     @ExceptionHandler(RecursoDuplicadoException.class)
     public ResponseEntity<ErroResponse> handleResourceDuplicate(
             RecursoDuplicadoException exception, HttpServletRequest request) {
-            var erroResponse =
-                    new ErroResponse(
-                            Instant.now(),
-                            HttpStatus.CONFLICT.value(),
-                            HttpStatus.CONFLICT.getReasonPhrase(),
-                            exception.getMessage(),
-                            request.getRequestURI());
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(erroResponse);
+        var erroResponse =
+                new ErroResponse(
+                        Instant.now(),
+                        HttpStatus.CONFLICT.value(),
+                        HttpStatus.CONFLICT.getReasonPhrase(),
+                        exception.getMessage(),
+                        request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erroResponse);
     }
 
     //    @ExceptionHandler(RecursoNaoEncontradoException.class)

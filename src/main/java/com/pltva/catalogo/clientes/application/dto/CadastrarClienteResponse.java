@@ -1,7 +1,6 @@
 package com.pltva.catalogo.clientes.application.dto;
 
 import com.pltva.catalogo.clientes.domain.enums.StatusCliente;
-
 import java.time.Instant;
 
 public record CadastrarClienteResponse(
