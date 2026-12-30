@@ -25,17 +25,16 @@ jobs:
           cache: maven
 
       - name: Build sem testes
-        run: mvn -B package -DskipTests -Dspotless.apply.skip=true
+        run: mvn -B package -DskipTests
 
       - name: Testes unitários
-        run: mvn -B test -Dspotless.apply.skip=true
+        run: mvn -B test
 
       - name: Análise SonarQube Cloud
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: >
-          mvn -B sonar:sonar
-          -Dspotless.apply.skip=true
+          mvn -B sonar:sonar          
           -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
           -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
           -Dsonar.qualitygate.wait=true
