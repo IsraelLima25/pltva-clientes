@@ -1,4 +1,4 @@
-name: PR, main e develop - Build e testes unitários
+name: PR e push - Build e testes unitários
 
 on:
   pull_request:
@@ -33,10 +33,8 @@ jobs:
       - name: Testes unitários
         run: mvn -B test -Dspotless.apply.skip=true
 
-      - name: Análise SonarQube Cloud (main e develop)
-        if: github.event_name == 'push'
+      - name: Análise SonarQube Cloud (main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: >
-          mvn -B sonar:sonar
-          -Dsonar.qualitygate.wait=${{ github.ref_name == 'main' }}
+        run: mvn -B sonar:sonar -Dsonar.qualitygate.wait=true
