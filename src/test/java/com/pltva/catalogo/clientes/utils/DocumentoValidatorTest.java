@@ -1,5 +1,6 @@
-package com.pltva.catalogo.clientes.utils.validators;
+package com.pltva.catalogo.clientes.utils;
 
+import com.pltva.catalogo.clientes.utils.validators.DocumentoValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

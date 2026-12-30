@@ -1,8 +1,7 @@
 package com.pltva.catalogo.clientes.application.controller;
 
-import com.pltva.catalogo.clientes.application.dto.BuscarClienteResponse;
-import com.pltva.catalogo.clientes.application.dto.CadastrarClienteRequest;
-import com.pltva.catalogo.clientes.application.dto.CadastrarClienteResponse;
+import com.pltva.catalogo.clientes.application.dto.*;
+import com.pltva.catalogo.clientes.domain.usecase.IAtualizarClienteUseCase;
 import com.pltva.catalogo.clientes.domain.usecase.IBuscarClientePorDocumentoUseCase;
 import com.pltva.catalogo.clientes.domain.usecase.ICadastrarClienteUseCase;
 import lombok.AllArgsConstructor;
@@ -16,6 +15,7 @@ public final class ClienteController implements IClienteOperations {
 
     private final ICadastrarClienteUseCase cadastrarClienteUseCase;
     private final IBuscarClientePorDocumentoUseCase buscarClientePorDocumentoUseCase;
+    private final IAtualizarClienteUseCase atualizarClienteUseCase;
 
     @Override
     public CadastrarClienteResponse cadastrarCliente(CadastrarClienteRequest request) {
@@ -25,5 +25,10 @@ public final class ClienteController implements IClienteOperations {
     @Override
     public BuscarClienteResponse buscarClientePorDocumento(String documento) {
         return buscarClientePorDocumentoUseCase.execute(documento);
+    }
+
+    @Override
+    public AtualizarClienteResponse atualizarCliente(String documento, AtualizarClienteRequest request) {
+        return atualizarClienteUseCase.execute(documento, request);
     }
 }

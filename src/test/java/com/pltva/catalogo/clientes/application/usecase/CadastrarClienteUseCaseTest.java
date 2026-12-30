@@ -10,6 +10,7 @@ import com.pltva.catalogo.clientes.domain.entity.vo.Telefone;
 import com.pltva.catalogo.clientes.domain.enums.StatusCliente;
 import com.pltva.catalogo.clientes.domain.exception.DomainException;
 import com.pltva.catalogo.clientes.domain.repository.IClienteDatabaseAdapter;
+import com.pltva.catalogo.clientes.utils.cliente.ClienteValidationsUtils;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -33,9 +35,14 @@ class CadastrarClienteUseCaseTest {
     private static final String DOCUMENTO = "12345678909";
     private static final String DOCUMENTO_INVALIDO = "12345678900";
     private static final String TELEFONE = "71999998888";
+    private static final String MSG_DUPLICADO = "Já existe um cliente com o documento informado";
+    private static final String MSG_NOME_VAZIO = "Nome do cliente não pode ser vazio";
 
     @Mock
     private IClienteDatabaseAdapter clienteDatabaseAdapter;
+
+    @Mock
+    private ClienteValidationsUtils clienteValidationsUtils;
 
     @Mock
     private ClienteMapper mapper;
@@ -49,22 +56,20 @@ class CadastrarClienteUseCaseTest {
         var clienteSalvo = Cliente.novoCliente(NOME, new Documento(DOCUMENTO), new Telefone(TELEFONE));
         var response = new CadastrarClienteResponse(
                 NOME, DOCUMENTO, TELEFONE, StatusCliente.ATIVO, Instant.now(), Instant.now());
-        when(clienteDatabaseAdapter.existsByDocumento(DOCUMENTO)).thenReturn(false);
         when(clienteDatabaseAdapter.save(any(Cliente.class))).thenReturn(clienteSalvo);
-        when(mapper.toClienteResponse(clienteSalvo)).thenReturn(response);
+        when(mapper.toCadastrarClienteResponse(clienteSalvo)).thenReturn(response);
 
         var result = useCase.execute(request);
 
         assertSame(response, result);
-        verify(clienteDatabaseAdapter).existsByDocumento(DOCUMENTO);
+        verify(clienteValidationsUtils).validarClienteDuplicadoAoCriar(DOCUMENTO);
         verify(clienteDatabaseAdapter).save(any(Cliente.class));
-        verify(mapper).toClienteResponse(clienteSalvo);
+        verify(mapper).toCadastrarClienteResponse(clienteSalvo);
     }
 
     @Test
     void shouldSaveClienteWithRequestDataAndAtivoStatusWhenDocumentoIsNotDuplicated() {
         var request = new CadastrarClienteRequest(NOME, DOCUMENTO, TELEFONE);
-        when(clienteDatabaseAdapter.existsByDocumento(DOCUMENTO)).thenReturn(false);
         when(clienteDatabaseAdapter.save(any(Cliente.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         useCase.execute(request);
@@ -79,38 +84,37 @@ class CadastrarClienteUseCaseTest {
     }
 
     @Test
-    void shouldThrowRecursoDuplicadoExceptionWhenDocumentoAlreadyExists() {
+    void shouldThrowRecursoDuplicadoExceptionAndNotSaveWhenDocumentoValidationFails() {
         var request = new CadastrarClienteRequest(NOME, DOCUMENTO, TELEFONE);
-        when(clienteDatabaseAdapter.existsByDocumento(DOCUMENTO)).thenReturn(true);
+        doThrow(new RecursoDuplicadoException(MSG_DUPLICADO))
+                .when(clienteValidationsUtils).validarClienteDuplicadoAoCriar(DOCUMENTO);
 
         var thrown = assertThrows(RecursoDuplicadoException.class, () -> useCase.execute(request));
 
-        assertEquals("Já existe um cliente com o documento informado", thrown.getMessage());
+        assertEquals(MSG_DUPLICADO, thrown.getMessage());
         verify(clienteDatabaseAdapter, never()).save(any(Cliente.class));
-        verify(mapper, never()).toClienteResponse(any(Cliente.class));
+        verify(mapper, never()).toCadastrarClienteResponse(any(Cliente.class));
     }
 
     @Test
-    void shouldThrowDomainExceptionWhenDocumentoIsInvalid() {
+    void shouldThrowDomainExceptionAndNotSaveWhenDocumentoIsInvalid() {
         var request = new CadastrarClienteRequest(NOME, DOCUMENTO_INVALIDO, TELEFONE);
-        when(clienteDatabaseAdapter.existsByDocumento(DOCUMENTO_INVALIDO)).thenReturn(false);
 
         var thrown = assertThrows(DomainException.class, () -> useCase.execute(request));
 
         assertEquals("CPF inválido", thrown.getMessage());
         verify(clienteDatabaseAdapter, never()).save(any(Cliente.class));
-        verify(mapper, never()).toClienteResponse(any(Cliente.class));
+        verify(mapper, never()).toCadastrarClienteResponse(any(Cliente.class));
     }
 
     @Test
-    void shouldThrowDomainExceptionWhenNomeIsBlank() {
+    void shouldThrowDomainExceptionAndNotSaveWhenNomeIsBlank() {
         var request = new CadastrarClienteRequest("   ", DOCUMENTO, TELEFONE);
-        when(clienteDatabaseAdapter.existsByDocumento(DOCUMENTO)).thenReturn(false);
 
         var thrown = assertThrows(DomainException.class, () -> useCase.execute(request));
 
-        assertEquals("Nome do cliente não pode ser vazio", thrown.getMessage());
+        assertEquals(MSG_NOME_VAZIO, thrown.getMessage());
         verify(clienteDatabaseAdapter, never()).save(any(Cliente.class));
-        verify(mapper, never()).toClienteResponse(any(Cliente.class));
+        verify(mapper, never()).toCadastrarClienteResponse(any(Cliente.class));
     }
 }

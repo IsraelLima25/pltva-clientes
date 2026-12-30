@@ -49,4 +49,21 @@ public class ClienteDocument {
         this.dataCriacao = dataCriacao;
         this.dataAtualizacao = dataAtualizacao;
     }
+
+    public ClienteDocument(
+            String id,
+            String nome,
+            String documento,
+            StatusCliente statusCliente,
+            String telefone,
+            Instant dataCriacao,
+            Instant dataAtualizacao) {
+        this.id = id;
+        this.nome = nome;
+        this.documento = documento;
+        this.statusCliente = statusCliente;
+        this.telefone = telefone;
+        this.dataCriacao = dataCriacao;
+        this.dataAtualizacao = dataAtualizacao;
+    }
 }
