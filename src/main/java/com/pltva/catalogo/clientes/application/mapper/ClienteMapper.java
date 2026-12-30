@@ -11,7 +11,8 @@ import org.springframework.stereotype.Component;
 public class ClienteMapper {
 
     public ClienteDocument toClienteDocument(Cliente cliente) {
-        return new ClienteDocument(cliente.getNome(),
+        return new ClienteDocument(
+                cliente.getNome(),
                 cliente.getDocumento().getNumero(),
                 cliente.getStatus(),
                 cliente.getTelefone().getNumero(),

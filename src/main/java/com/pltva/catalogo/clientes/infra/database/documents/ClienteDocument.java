@@ -35,8 +35,13 @@ public class ClienteDocument {
     @Field("data_atualizacao")
     private Instant dataAtualizacao;
 
-    public ClienteDocument(String nome, String documento, StatusCliente statusCliente, String telefone,
-                           Instant dataCriacao, Instant dataAtualizacao) {
+    public ClienteDocument(
+            String nome,
+            String documento,
+            StatusCliente statusCliente,
+            String telefone,
+            Instant dataCriacao,
+            Instant dataAtualizacao) {
         this.nome = nome;
         this.documento = documento;
         this.statusCliente = statusCliente;
