@@ -60,18 +60,18 @@ public class RestExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erroResponse);
         }
 
-    //    @ExceptionHandler(ConflitoException.class)
-    //    public ResponseEntity<ErroResponse> handleResourceConflict(
-    //            ConflitoException exception, HttpServletRequest request) {
-    //        var erroResponse =
-    //                new ErroResponse(
-    //                        Instant.now(),
-    //                        HttpStatus.CONFLICT.value(),
-    //                        HttpStatus.CONFLICT.getReasonPhrase(),
-    //                        exception.getMessage(),
-    //                        request.getRequestURI());
-    //        return ResponseEntity.status(HttpStatus.CONFLICT).body(erroResponse);
-    //    }
+    @ExceptionHandler(ConflitoException.class)
+    public ResponseEntity<ErroResponse> handleResourceConflict(
+            ConflitoException exception, HttpServletRequest request) {
+        var erroResponse =
+                new ErroResponse(
+                        Instant.now(),
+                        HttpStatus.CONFLICT.value(),
+                        HttpStatus.CONFLICT.getReasonPhrase(),
+                        exception.getMessage(),
+                        request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(erroResponse);
+    }
 
     @ExceptionHandler(DomainException.class)
     public ResponseEntity<ErroResponse> handleDomainException(

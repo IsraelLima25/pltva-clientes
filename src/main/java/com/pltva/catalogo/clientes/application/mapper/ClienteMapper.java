@@ -20,7 +20,8 @@ public class ClienteMapper {
                 cliente.getStatus(),
                 cliente.getTelefone().getNumero(),
                 cliente.getDataCriacao(),
-                cliente.getDataAtualizacao());
+                cliente.getDataAtualizacao(),
+                cliente.getVersao());
     }
 
     public Cliente toClienteDomain(ClienteDocument documento) {
@@ -31,7 +32,8 @@ public class ClienteMapper {
                 new Telefone(documento.getTelefone()),
                 documento.getStatusCliente(),
                 documento.getDataCriacao(),
-                documento.getDataAtualizacao());
+                documento.getDataAtualizacao(),
+                documento.getVersao());
     }
 
     public CadastrarClienteResponse toCadastrarClienteResponse(Cliente cliente) {
