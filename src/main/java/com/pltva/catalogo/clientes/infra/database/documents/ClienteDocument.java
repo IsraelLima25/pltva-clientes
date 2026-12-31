@@ -5,6 +5,7 @@ import java.time.Instant;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -35,6 +36,10 @@ public class ClienteDocument {
     @Field("data_atualizacao")
     private Instant dataAtualizacao;
 
+    @Version
+    @Field("versao")
+    private Long versao;
+
     public ClienteDocument(
             String nome,
             String documento,
@@ -57,7 +62,8 @@ public class ClienteDocument {
             StatusCliente statusCliente,
             String telefone,
             Instant dataCriacao,
-            Instant dataAtualizacao) {
+            Instant dataAtualizacao,
+            Long versao) {
         this.id = id;
         this.nome = nome;
         this.documento = documento;
@@ -65,5 +71,6 @@ public class ClienteDocument {
         this.telefone = telefone;
         this.dataCriacao = dataCriacao;
         this.dataAtualizacao = dataAtualizacao;
+        this.versao = versao;
     }
 }
